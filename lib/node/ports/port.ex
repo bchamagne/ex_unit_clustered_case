@@ -38,7 +38,7 @@ defmodule ExUnit.ClusteredCase.Node.Ports.Port do
         o when is_pid(o) ->
           o
         o ->
-          Logger.warn "Invalid :stdout config option '#{inspect o}', no output will be logged"
+          Logger.warning "Invalid :stdout config option '#{inspect o}', no output will be logged"
           false
       end
     opts = %{opts | stdout: stdout}
@@ -104,7 +104,7 @@ defmodule ExUnit.ClusteredCase.Node.Ports.Port do
         loop(parent, debug, port, owner, opts, [])
 
       msg ->
-        Logger.warn("Unexpected message received by #{__MODULE__} for #{name}: #{inspect(msg)}")
+        Logger.warning("Unexpected message received by #{__MODULE__} for #{name}: #{inspect(msg)}")
         loop(parent, debug, port, owner, opts, log)
     end
   end

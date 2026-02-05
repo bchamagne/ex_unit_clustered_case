@@ -410,7 +410,7 @@ defmodule ExUnit.ClusteredCase.Cluster do
   end
 
   def handle_info({:EXIT, task, reason}, state) do
-    Logger.warn("Task #{inspect(task)} failed with reason: #{inspect(reason)}")
+    Logger.warning("Task #{inspect(task)} failed with reason: #{inspect(reason)}")
     {:noreply, state}
   end
 

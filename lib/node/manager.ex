@@ -330,7 +330,7 @@ defmodule ExUnit.ClusteredCase.Node.Manager do
         loop(parent, debug, agent_pid, opts)
 
       msg ->
-        Logger.warn("Unexpected message in #{__MODULE__}: #{inspect(msg)}")
+        Logger.warning("Unexpected message in #{__MODULE__}: #{inspect(msg)}")
         loop(parent, debug, agent_pid, opts)
     end
   end
