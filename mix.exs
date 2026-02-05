@@ -10,12 +10,12 @@ defmodule ExUnit.ClusteredCase.MixProject do
       deps: deps(),
       package: package(),
       description: description(),
-      elixirc_paths: elixirc_paths(Mix.env),
-      preferred_cli_env: [
-        docs: :docs,
-        "hex.publish": :docs,
-      ]
+      elixirc_paths: elixirc_paths(Mix.env())
     ]
+  end
+
+  def cli do
+    [preferred_envs: [docs: :docs, "hex.publish": :docs]]
   end
 
   # Run "mix help compile.app" to learn about applications.
