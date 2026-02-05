@@ -62,7 +62,7 @@ defmodule ExUnit.ClusteredCase.Node.Agent do
 
     # Load test modules so that functions defined in tests can be used
     # This is dirty, but works, so it stays for now
-    case Kernel.ParallelCompiler.require(matched_test_files, []) do
+    case Kernel.ParallelCompiler.require(matched_test_files, return_diagnostics: true) do
       {:ok, _, _} ->
         :ok
 
